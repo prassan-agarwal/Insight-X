@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Analytics Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Sales Analytics Platform</h1>
+            <p>Upload your sales data and get automatic insights</p>
+        </header>
+
+        <!-- AI Assistant Button -->
+        <div class="ai-assistant-container">
+            <button id="ai-assistant-btn" class="btn-ai">
+                🤖 AI Data Assistant
+            </button>
+        </div>
+
+        <!-- Upload Section -->
+        <section id="upload-section" class="card">
+            <h2>1. Upload Your Data</h2>
+            <div id="upload-zone" class="upload-zone">
+                <div class="upload-content">
+                    <i class="upload-icon">📁</i>
+                    <p>Drag & drop your CSV file here</p>
+                    <p class="upload-subtext">or click to browse</p>
+                    <p class="upload-hint">Supported format: CSV files only</p>
+                </div>
+                <input type="file" id="file-input" accept=".csv" hidden>
+            </div>
+            <div id="upload-progress" class="progress hidden">
+                <div class="progress-bar"></div>
+                <span>Analyzing data structure...</span>
+            </div>
+        </section>
+
+        <!-- Data Overview Section -->
+        <section id="data-overview" class="card hidden">
+            <h2>2. Data Overview</h2>
+            <div id="data-stats" class="data-stats"></div>
+            <div class="table-container">
+                <table id="data-preview">
+                    <thead>
+                        <tr id="preview-headers"></tr>
+                    </thead>
+                    <tbody id="preview-rows"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Analysis Configuration -->
+        <section id="analysis-config" class="card hidden">
+            <h2>3. Configure Analysis</h2>
+            <div class="tabs">
+                <button class="tab-button active" data-tab="prediction">Sales Prediction</button>
+                <button class="tab-button" data-tab="association">Product Association</button>
+                <button class="tab-button" data-tab="clustering">Product Clustering</button>
+            </div>
+
+            <!-- Prediction Tab -->
+            <div id="prediction-tab" class="tab-content active">
+                <div class="form-group">
+                    <label>Target Column (what to predict):</label>
+                    <select id="target-column"></select>
+                </div>
+                <div class="form-group">
+                    <label>Date Column (optional):</label>
+                    <select id="date-column">
+                        <option value="">None</option>
+                    </select>
+                </div>
+                <button id="run-prediction" class="btn-primary">Run Sales Prediction</button>
+            </div>
+
+            <!-- Association Tab -->
+            <div id="association-tab" class="tab-content">
+                <div class="form-group">
+                    <label>Transaction ID Column:</label>
+                    <select id="transaction-column"></select>
+                </div>
+                <div class="form-group">
+                    <label>Product Column:</label>
+                    <select id="product-column"></select>
+                </div>
+                <button id="run-association" class="btn-primary">Find Product Associations</button>
+            </div>
+
+            <!-- Clustering Tab -->
+            <div id="clustering-tab" class="tab-content">
+                <div class="form-group">
+                    <label>Select Features for Clustering:</label>
+                    <div id="clustering-features" class="checkbox-group"></div>
+                </div>
+                <button id="run-clustering" class="btn-primary">Cluster Products</button>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="results-section" class="card hidden">
+            <h2>4. Analysis Results</h2>
+            <div class="results-tabs">
+                <button class="results-tab-button active" data-results-tab="prediction-results">Sales Prediction</button>
+                <button class="results-tab-button" data-results-tab="association-results">Product Associations</button>
+                <button class="results-tab-button" data-results-tab="clustering-results">Product Clusters</button>
+            </div>
+
+            <!-- Prediction Results -->
+            <div id="prediction-results" class="results-content active">
+                <div class="chart-container">
+                    <canvas id="prediction-chart"></canvas>
+                </div>
+                <div id="prediction-stats" class="stats-grid"></div>
+            </div>
+
+            <!-- Association Results -->
+            <div id="association-results" class="results-content">
+                <h3>Association Rules</h3>
+                <div id="association-rules" class="rules-container"></div>
+                <h3>Product Relationships</h3>
+                <div class="chart-container">
+                    <canvas id="network-chart"></canvas>
+                </div>
+            </div>
+
+            <!-- Clustering Results -->
+            <div id="clustering-results" class="results-content">
+                <div class="chart-container">
+                    <canvas id="clustering-chart"></canvas>
+                </div>
+                <div id="cluster-info" class="cluster-info"></div>
+            </div>
+        </section>
+
+        <!-- AI Assistant Modal -->
+        <div id="ai-assistant-modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>🤖 AI Data Assistant</h3>
+                    <button id="close-ai-modal" class="close-btn">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div id="ai-chat-messages" class="chat-messages">
+                        <div class="message ai-message">
+                            <div class="message-content">
+                                <strong>AI Assistant:</strong> Hello! I'm your AI data assistant. Ask me anything about your data, request analysis, or get insights in plain English!
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input-container">
+                        <textarea id="ai-chat-input" placeholder="Ask me anything about your data... (e.g., 'What are the main trends?', 'Show me sales patterns', 'Explain the clustering results')" rows="3"></textarea>
+                        <button id="send-ai-message" class="btn-primary">Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div id="loading-overlay" class="loading-overlay hidden">
+            <div class="loading-content">
+                <div class="spinner"></div>
+                <p id="loading-message">Processing your data...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
